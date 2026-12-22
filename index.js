@@ -22,16 +22,26 @@ app.get("/users/:id", (req, res) => {
   const name = users[id];
   console.dir(id, name);
   res.send({ id, name });
+  req.body;
 });
-
 app.post("/addUser", (req, res) => {
   console.log("post request sent");
-  console.log("data received", req.body);
+  console.log("data received from input text box to nodejs server", req.body);
   // save to database
   const user = req.body;
   user.id = 55;
+  console.log("added id to user data received from front to back ");
   res.send(user);
 });
+
+// app.post("/addUser", (req, res) => {
+//   console.log("post request sent");
+//   console.log("data received", req.body);
+//   // save to database
+//   const user = req.body;
+//   user.id = 55;
+//   res.send(user);
+// });
 
 // app.post("/addUser", (req, res) => {
 //   const user = req.body;
